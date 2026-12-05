@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скрін 2.1 — Семантична розмітка HTML</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ece9e3;font-family:Arial,sans-serif;color:#27241f}.sheet{width:1180px;min-height:760px;margin:32px auto;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:38px 42px}.title{margin:0 0 24px;font-size:26px;font-weight:600}.code{border:1px solid #d7d2c8;border-radius:8px;background:#f7f6f3;padding:22px 26px;font:16px/1.58 "Courier New",monospace;color:#45413a;white-space:pre-wrap}.tag{color:#9b4f28}.attr{color:#3f6685}.text{color:#5b6c3a}.note{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.note div{border-left:3px solid #9a8f7b;padding:10px 14px;background:#faf9f7;font-size:15px;line-height:1.45}
+</style>
+</head>
+<body>
+<article class="sheet">
+<h1 class="title">2.1. Семантична розмітка (HTML) та підключення ресурсів</h1>
+<div class="code"><span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="text">"utf-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="text">"viewport"</span> <span class="attr">content</span>=<span class="text">"width=device-width, initial-scale=1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Nails Studio — простір вашої краси<span class="tag">&lt;/title&gt;</span>
+
+  <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="text">"preconnect"</span> <span class="attr">href</span>=<span class="text">"https://fonts.googleapis.com"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;link</span> <span class="attr">href</span>=<span class="text">"https://fonts.googleapis.com/css2?family=Roboto:wght..."</span>
+        <span class="attr">rel</span>=<span class="text">"stylesheet"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+
+<span class="tag">&lt;body&gt;</span>
+  <span class="tag">&lt;header</span> <span class="attr">class</span>=<span class="text">"hero"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;nav</span> <span class="attr">aria-label</span>=<span class="text">"Основна навігація"</span><span class="tag">&gt;...&lt;/nav&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>NAILS STUDIO — простір вашої краси та естетики<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="tag">&lt;main&gt;</span>
+    <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="text">"about"</span><span class="tag">&gt;...&lt;/section&gt;</span>
+    <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="text">"services"</span><span class="tag">&gt;...&lt;/section&gt;</span>
+    <span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="text">"gallery"</span><span class="tag">&gt;...&lt;/section&gt;</span>
+  <span class="tag">&lt;/main&gt;</span>
+<span class="tag">&lt;/body&gt;</span></div>
+<div class="note"><div><strong>Семантика:</strong> header містить вступ і навігацію, main — основний контент, section — логічно завершені розділи сторінки.</div><div><strong>Ресурси:</strong> підключено адаптивну систему відображення та шрифт Roboto через Google Fonts.</div></div>
+</article>
+</body>
+</html>
