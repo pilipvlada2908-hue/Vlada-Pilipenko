@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="uk">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Карта кольорових токенів — Nails Studio</title>
+	<style>
+		:root {
+			--dark-canvas: #171615;
+			--dark-surface: #292623;
+			--dark-elevated: #34302c;
+			--dark-footer: #615951;
+			--dark-text-primary: #f4eee4;
+			--dark-text-muted: #c9bcaa;
+			--dark-accent-primary: #b9aa99;
+			--dark-accent-secondary: #d1ad72;
+			--light-canvas: #f5f3ec;
+			--light-surface: #ece5d7;
+			--light-elevated: #fffaf3;
+			--light-footer: #e3dbc9;
+			--light-text-primary: #171615;
+			--light-text-muted: #625951;
+			--light-accent-primary: #776d58;
+			--light-accent-secondary: #a86d3f;
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			min-width: 320px;
+			background: #ebe5da;
+			color: #171615;
+			font-family: Arial, sans-serif;
+		}
+		.sheet {
+			width: 1280px;
+			margin: 54px auto 32px;
+			padding: 28px 28px 24px;
+			background: #fff;
+			box-shadow: 0 10px 30px rgba(45, 38, 31, .08);
+		}
+		.token-columns {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 28px;
+		}
+		.theme-panel {
+			min-width: 0;
+			padding: 18px 14px 14px;
+		}
+		.theme-panel.dark {
+			border: 1px solid #171615;
+			background: var(--dark-canvas);
+			color: var(--dark-text-primary);
+		}
+		.theme-panel.light {
+			border: 1px solid #c9c0af;
+			background: var(--light-canvas);
+			color: var(--light-text-primary);
+		}
+		.theme-title {
+			margin: 0 0 16px;
+			font-size: clamp(18px, 2vw, 25px);
+			line-height: 1.15;
+			text-align: center;
+		}
+		.theme-panel.dark .theme-title span {
+			color: var(--dark-accent-secondary);
+		}
+		.theme-panel.light .theme-title span {
+			color: var(--light-accent-primary);
+		}
+		.token-list {
+			display: grid;
+			gap: 12px;
+		}
+		.token {
+			position: relative;
+			display: grid;
+			align-content: center;
+			min-height: 64px;
+			padding: 10px 12px;
+			border: 0;
+			border-radius: 9px;
+			text-align: left;
+			cursor: pointer;
+			transition: transform .14s ease, filter .14s ease;
+		}
+		.token:hover {
+			filter: brightness(1.03);
+			transform: translateY(-1px);
+		}
+		.token:active { transform: translateY(0); }
+		.token-name {
+			font-size: 13px;
+			font-weight: 700;
+			line-height: 1.15;
+		}
+		.token-value {
+			margin-top: 5px;
+			font-family: "Courier New", monospace;
+			font-size: 10px;
+			line-height: 1;
+		}
+		.theme-panel.dark .token:nth-child(1) { background: var(--dark-canvas); border: 1px solid #514a43; color: var(--dark-text-primary); }
+		.theme-panel.dark .token:nth-child(2) { background: var(--dark-surface); border: 1px solid #514a43; color: var(--dark-text-primary); }
+		.theme-panel.dark .token:nth-child(3) { background: var(--dark-elevated); border: 1px solid #514a43; color: var(--dark-text-primary); }
+		.theme-panel.dark .token:nth-child(4) { background: var(--dark-footer); color: var(--dark-text-primary); }
+		.theme-panel.dark .token:nth-child(5) { background: var(--dark-text-primary); color: var(--dark-canvas); }
+		.theme-panel.dark .token:nth-child(6) { background: var(--dark-text-muted); color: var(--dark-canvas); }
+		.theme-panel.dark .token:nth-child(7) { background: var(--dark-accent-primary); color: var(--dark-canvas); }
+		.theme-panel.dark .token:nth-child(8) { background: var(--dark-accent-secondary); color: var(--dark-canvas); }
+
+		.theme-panel.light .token:nth-child(1) { background: var(--light-canvas); border: 1px solid #c9c0af; color: var(--light-text-primary); }
+		.theme-panel.light .token:nth-child(2) { background: var(--light-surface); border: 1px solid #c9c0af; color: var(--light-text-primary); }
+		.theme-panel.light .token:nth-child(3) { background: var(--light-elevated); border: 1px solid #c9c0af; color: var(--light-text-primary); }
+		.theme-panel.light .token:nth-child(4) { background: var(--light-footer); border: 1px solid #c9c0af; color: var(--light-text-primary); }
+		.theme-panel.light .token:nth-child(5) { background: var(--light-text-primary); color: var(--light-elevated); }
+		.theme-panel.light .token:nth-child(6) { background: var(--light-text-muted); color: var(--light-elevated); }
+		.theme-panel.light .token:nth-child(7) { background: var(--light-accent-primary); color: var(--light-elevated); }
+		.theme-panel.light .token:nth-child(8) { background: var(--light-accent-secondary); color: var(--light-elevated); }
+
+		.caption {
+			margin: 24px 0 0;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: clamp(20px, 2.3vw, 32px);
+			line-height: 1.2;
+		}
+		.copied {
+			position: absolute;
+			right: 10px;
+			top: 50%;
+			padding: 5px 7px;
+			border-radius: 999px;
+			background: rgba(23, 22, 21, .88);
+			color: #fff;
+			font-size: 10px;
+			opacity: 0;
+			transform: translateY(-50%);
+			pointer-events: none;
+		}
+		.token.is-copied .copied { opacity: 1; }
+	</style>
+</head>
+<body>
+	<main class="sheet">
+		<div class="token-columns">
+			<section class="theme-panel dark" aria-labelledby="dark-title">
+				<h2 class="theme-title" id="dark-title">DARK THEME (Темна: <span>Deep Forest</span>)</h2>
+				<div class="token-list">
+					<button class="token" type="button" data-copy="#171615"><span class="copied">Скопійовано</span><span class="token-name">--bg-canvas</span><span class="token-value">#171615</span></button>
+					<button class="token" type="button" data-copy="#292623"><span class="copied">Скопійовано</span><span class="token-name">--bg-surface</span><span class="token-value">#292623</span></button>
+					<button class="token" type="button" data-copy="#34302C"><span class="copied">Скопійовано</span><span class="token-name">--bg-elevated</span><span class="token-value">#34302C</span></button>
+					<button class="token" type="button" data-copy="#615951"><span class="copied">Скопійовано</span><span class="token-name">--bg-footer</span><span class="token-value">#615951</span></button>
+					<button class="token" type="button" data-copy="#F4EEE4"><span class="copied">Скопійовано</span><span class="token-name">--text-primary</span><span class="token-value">#F4EEE4</span></button>
+					<button class="token" type="button" data-copy="#C9BCAA"><span class="copied">Скопійовано</span><span class="token-name">--text-muted</span><span class="token-value">#C9BCAA</span></button>
+					<button class="token" type="button" data-copy="#B9AA99"><span class="copied">Скопійовано</span><span class="token-name">--accent-primary</span><span class="token-value">#B9AA99</span></button>
+					<button class="token" type="button" data-copy="#D1AD72"><span class="copied">Скопійовано</span><span class="token-name">--accent-secondary</span><span class="token-value">#D1AD72</span></button>
+				</div>
+			</section>
+
+			<section class="theme-panel light" aria-labelledby="light-title">
+				<h2 class="theme-title" id="light-title">LIGHT THEME (Світла: <span>Morning Mist</span>)</h2>
+				<div class="token-list">
+					<button class="token" type="button" data-copy="#F5F3EC"><span class="copied">Скопійовано</span><span class="token-name">--bg-canvas</span><span class="token-value">#F5F3EC</span></button>
+					<button class="token" type="button" data-copy="#ECE5D7"><span class="copied">Скопійовано</span><span class="token-name">--bg-surface</span><span class="token-value">#ECE5D7</span></button>
+					<button class="token" type="button" data-copy="#FFFAF3"><span class="copied">Скопійовано</span><span class="token-name">--bg-elevated</span><span class="token-value">#FFFAF3</span></button>
+					<button class="token" type="button" data-copy="#E3DBC9"><span class="copied">Скопійовано</span><span class="token-name">--bg-footer</span><span class="token-value">#E3DBC9</span></button>
+					<button class="token" type="button" data-copy="#171615"><span class="copied">Скопійовано</span><span class="token-name">--text-primary</span><span class="token-value">#171615</span></button>
+					<button class="token" type="button" data-copy="#625951"><span class="copied">Скопійовано</span><span class="token-name">--text-muted</span><span class="token-value">#625951</span></button>
+					<button class="token" type="button" data-copy="#776D58"><span class="copied">Скопійовано</span><span class="token-name">--accent-primary</span><span class="token-value">#776D58</span></button>
+					<button class="token" type="button" data-copy="#A86D3F"><span class="copied">Скопійовано</span><span class="token-name">--accent-secondary</span><span class="token-value">#A86D3F</span></button>
+				</div>
+			</section>
+		</div>
+		<p class="caption">Рисунок 1 — Функціональна карта токенів темної та світлої кольорових систем</p>
+	</main>
+	<script>
+		async function copyToken(value, button) {
+			try {
+				await navigator.clipboard.writeText(value);
+			} catch {
+				const input = document.createElement("textarea");
+				input.value = value;
+				document.body.append(input);
+				input.select();
+				document.execCommand("copy");
+				input.remove();
+			}
+			button.classList.add("is-copied");
+			window.clearTimeout(button.copyTimer);
+			button.copyTimer = window.setTimeout(() => button.classList.remove("is-copied"), 900);
+		}
+		document.querySelectorAll("[data-copy]").forEach((button) => {
+			button.addEventListener("click", () => copyToken(button.dataset.copy, button));
+		});
+	</script>
+</body>
+</html>
