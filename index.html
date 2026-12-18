@@ -1,440 +1,468 @@
 <!doctype html>
 <html lang="uk">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#746961">
-	<meta name="description" content="Nails Studio — простір догляду, естетики та красивого манікюру у Дніпрі.">
-	<title>Nails Studio — простір вашої краси</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-	<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-	<style>
-		:root {
-			color-scheme: light;
-			--ink: #171615;
-			--paper: #e8dfce;
-			--cream: #f4eee4;
-			--taupe: #746961;
-			--olive: #776d58;
-			--page-bg: #fffaf3;
-			--text-primary: #171615;
-			--text-muted: #625951;
-			--surface: #f4eee4;
-			--surface-raised: #e8dfce;
-			--brand: #746961;
-			--brand-strong: #615951;
-			--border: #c9c0af;
-			--team-bg: #746961;
-			--studio-bg: #f4eee4;
-			--studio-text: #625643;
-			--services-bg: #70634d;
-			--services-text: #fffaf3;
-			--service-card-bg: #ddd2bd;
-			--service-card-text: #514632;
-			--portfolio-bg: #e6ddc9;
-			--portfolio-text: #282520;
-			--contact-bg: #615951;
-			--toggle-bg: #615951;
-			--toggle-fg: #fffaf3;
-			--toggle-border: #fffaf3;
-			--hero-text: #171615;
-			--hero-border: rgba(23,22,21,.72);
-			--hero-control-bg: rgba(244,238,228,.88);
-			--sans: "Roboto", sans-serif;
-		}
-		:root[data-theme="dark"] {
-			color-scheme: dark;
-			--page-bg: #171615;
-			--text-primary: #f4eee4;
-			--text-muted: #c9bcaa;
-			--surface: #292623;
-			--surface-raised: #34302c;
-			--brand: #b9aa99;
-			--brand-strong: #d2c5b5;
-			--border: #514a43;
-			--team-bg: #292623;
-			--studio-bg: #171615;
-			--studio-text: #f4eee4;
-			--services-bg: #292623;
-			--services-text: #f4eee4;
-			--service-card-bg: #34302c;
-			--service-card-text: #f4eee4;
-			--portfolio-bg: #171615;
-			--portfolio-text: #f4eee4;
-			--contact-bg: #615951;
-			--toggle-bg: #34302c;
-			--toggle-fg: #f4eee4;
-			--toggle-border: #b9aa99;
-			--hero-text: #f4eee4;
-			--hero-border: rgba(255,255,255,.82);
-			--hero-control-bg: rgba(23,22,21,.65);
-		}
-		* { box-sizing: border-box; }
-		html { scroll-behavior: smooth; }
-		body { margin: 0; color: var(--text-primary); background: var(--page-bg); font-family: var(--sans); transition: color .25s ease, background-color .25s ease; }
-		a { color: inherit; text-decoration: none; }
-		button { font: inherit; }
-		img { display: block; max-width: 100%; }
-		.wrap { width: min(100% - 88px, 1440px); margin-inline: auto; }
-		.hero { position: relative; isolation: isolate; display: flex; height: 100svh; min-height: 620px; flex-direction: column; justify-content: space-between; overflow: hidden; color: var(--hero-text); background: var(--contact-bg); }
-		.hero::before { position: absolute; z-index: -1; inset: 0; content: ""; background: url("Images/background1.jpg") center 48% / cover no-repeat; transform: scaleX(-1); }
-		.hero::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(180deg, rgba(244,238,228,.56) 0%, rgba(244,238,228,.34) 22%, rgba(244,238,228,.18) 44%, rgba(244,238,228,.18) 54%, rgba(244,238,228,.3) 65%, rgba(244,238,228,.54) 82%, rgba(244,238,228,.54) 100%), linear-gradient(90deg, rgba(244,238,228,.16), transparent 72%); }
-		.topbar, .section-topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-		.topbar { padding-top: 32px; }
-		.topbar { animation: fade-down .7s cubic-bezier(.2,.75,.25,1) both; }
-		.brand { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 11px; border: 1px solid var(--hero-border); border-radius: 30px; font-size: 20px; font-weight: 300; }
-		.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 13px; border: 1px solid var(--toggle-border); border-radius: 999px; color: var(--toggle-fg); background: var(--toggle-bg); font-size: 14px; cursor: pointer; }
-		.theme-toggle:hover { filter: brightness(1.12); }
-		.theme-toggle:focus-visible, .menu-toggle:focus-visible, .nav a:focus-visible, .pill-link:focus-visible, .carousel-arrow:focus-visible, .carousel-dots button:focus-visible { outline: 3px solid #fffaf3; outline-offset: 3px; box-shadow: 0 0 0 6px #171615; }
-		.theme-icon { font-size: 17px; line-height: 1; }
-		.nav { display: flex; align-items: center; gap: 20px; font-size: 20px; font-weight: 300; }
-		.nav a { transition: opacity .2s ease; }
-		.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-		.search-link { display: grid; width: 26px; height: 26px; place-items: center; }
-		.search-link svg, .section-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
-		.menu-toggle { display: none; position: relative; z-index: 4; width: 42px; height: 42px; place-items: center; color: var(--hero-text); border: 1px solid var(--hero-border); border-radius: 50%; background: var(--hero-control-bg); cursor: pointer; }
-		.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 15px; height: 1px; background: currentColor; }
-		.menu-toggle span { position: relative; }
-		.menu-toggle span::before, .menu-toggle span::after { position: absolute; left: 0; content: ""; }
-		.menu-toggle span::before { top: -5px; }
-		.menu-toggle span::after { top: 5px; }
-		.hero-copy { width: min(100% - 44px, 1440px); padding-bottom: 10.5vh; animation: rise-in .8s cubic-bezier(.2,.75,.25,1) both; }
-		.hero-copy .eyebrow, .hero-copy .text-link, .hero-note { display: none; }
-		h1 { margin: 0; font-size: clamp(42px, 4vw, 52px); font-weight: 300; line-height: 1.05; }
-		h1 span { display: block; max-width: 780px; margin-top: 4px; font-size: clamp(30px, 3.3vw, 42px); font-weight: 300; line-height: 1.15; }
-		.hero-copy > p:last-of-type { max-width: 700px; margin: 8px 0 0; color: var(--hero-text); font-size: 20px; font-weight: 300; line-height: 1.28; }
-		.mock-section { position: relative; min-height: 100svh; overflow: hidden; }
-		.section-topbar { position: absolute; z-index: 3; inset: 0 0 auto; padding-top: 30px; color: inherit; }
-		.section-brand { font-size: 20px; font-weight: 300; }
-		.section-tools { display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 300; }
-		.team { display: flex; align-items: center; color: var(--services-text); background: var(--team-bg); }
-		.team-copy { position: relative; z-index: 1; width: min(44%, 700px); margin-left: max(44px, calc((100% - 1440px) / 2)); transform: translateY(-3vh); }
-		.team h2 { margin: 0 0 6px; font-size: clamp(34px, 3vw, 44px); font-weight: 300; }
-		.team p { margin: 0 0 22px; font-size: clamp(17px, 1.6vw, 21px); font-weight: 300; line-height: 1.24; }
-		.team .team-outro { margin-bottom: 38px; }
-		.pill-link { display: inline-flex; align-items: center; gap: 14px; padding: 6px 18px; border: 1px solid currentColor; border-radius: 30px; font-size: 19px; line-height: 1; }
-		.pill-link { transition: color .35s cubic-bezier(.2,.75,.25,1), background-color .35s cubic-bezier(.2,.75,.25,1), transform .35s cubic-bezier(.2,.75,.25,1); }
-		.pill-link:hover { box-shadow: 0 10px 24px rgba(23,22,21,.16); transform: translateY(-3px); }
-		.pill-link > span:not(.lottie-icon) { font-size: 22px; transform: translateY(-4px); }
-		.lottie-icon { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; }
-		.lottie-icon svg path { stroke: currentColor !important; }
-		.lottie-fallback { font-size: 22px; line-height: 1; transform: translateY(-4px); }
-		.lottie-icon.is-loaded .lottie-fallback { display: none; }
-		.team-photo { position: absolute; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; object-position: center; }
-		.studio-section { display: grid; grid-template-columns: 44% 56%; color: var(--studio-text); background: var(--studio-bg); }
-		.studio-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-		.studio-content { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(36px, 4vw, 70px) 48px; }
-		.studio-content .section-topbar { right: 0; left: 0; width: auto; padding-inline: clamp(36px, 4vw, 70px); }
-		.studio-content h2 { margin: 0; font-size: clamp(34px, 3vw, 46px); font-weight: 700; }
-		.studio-subtitle { margin: -4px 0 0; font-size: 18px; font-style: italic; font-weight: 300; }
-		.studio-list { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 32px; margin: 170px 0 auto; padding: 0; list-style: none; }
-		.studio-list li { position: relative; padding-left: 24px; }
-		.studio-list li::before { position: absolute; top: -1px; left: 0; content: "•"; font-size: 24px; }
-		.studio-list strong { display: block; font-size: clamp(18px, 1.8vw, 25px); font-weight: 500; line-height: 1.1; }
-		.studio-list span { display: block; font-size: 14px; font-style: italic; font-weight: 300; }
-		.studio-quote { margin: 48px 0 0; padding: 16px 5px 0; border-top: 1px solid var(--border); font-size: 16px; font-style: italic; font-weight: 300; }
-		.services { min-height: 100svh; color: var(--services-text); background: var(--services-bg); }
-		.services-inner { width: min(100% - 110px, 1220px); margin: 0 auto; padding: 92px 0 42px; text-align: center; }
-		.services-title { margin: 0; font-size: clamp(46px, 5vw, 60px); font-weight: 700; }
-		.services-intro { margin: 8px 0 18px; font-size: clamp(16px, 1.6vw, 21px); font-style: italic; font-weight: 300; line-height: 1.22; }
-		.services-rule { height: 1px; margin-bottom: 35px; border: 0; background: currentColor; opacity: .7; }
-		.service-carousel { position: relative; min-height: 435px; }
-		.service-card { position: absolute; top: 50%; display: flex; flex-direction: column; overflow: hidden; width: min(24%, 290px); height: 270px; border-radius: 10px; color: var(--service-card-text); background: var(--service-card-bg); transform: translateY(-50%); transition: width .3s ease, height .3s ease; }
-		.service-card[data-position="prev"] { left: 0; }
-		.service-card[data-position="active"] { left: 50%; width: min(36%, 420px); height: 400px; transform: translate(-50%, -50%); }
-		.service-card[data-position="next"] { right: 0; }
-		.service-card[data-position="prev"]:hover,
-		.service-card[data-position="next"]:hover { filter: brightness(1.04); transform: translateY(calc(-50% - 6px)); }
-		.service-card[data-position="active"] { transition: width .3s ease, height .3s ease, transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .35s cubic-bezier(.2,.75,.25,1); }
-		.service-card[data-position="active"]:hover { box-shadow: 0 18px 38px rgba(23,22,21,.18); }
-		.service-card img { width: 100%; height: 76%; object-fit: cover; }
-		.service-card-copy { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 8px 12px; }
-		.service-card h3 { margin: 0 0 3px; font-size: clamp(15px, 1.7vw, 24px); font-weight: 700; line-height: 1.1; text-transform: uppercase; }
-		.service-card p { margin: 0; font-size: 12px; font-style: italic; font-weight: 300; line-height: 1.2; }
-		.carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--services-bg); border-radius: 50%; color: var(--services-bg); background: var(--services-text); font-size: 25px; cursor: pointer; transform: translateY(-50%); }
-		.carousel-arrow.prev { left: 28%; }
-		.carousel-arrow.next { right: 28%; }
-		.carousel-dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0 0; }
-		.carousel-dots button { width: 10px; height: 10px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; cursor: pointer; }
-		.carousel-dots button[aria-current="true"] { width: 12px; height: 12px; margin-top: -1px; background: currentColor; }
-		.portfolio { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; min-height: 100svh; padding: 100px max(4%, calc((100% - 1440px) / 2)); color: var(--portfolio-text); background: var(--portfolio-bg); }
-		.portfolio-copy { padding-right: 28px; }
-		.portfolio-copy h2 { margin: 0 0 18px; font-size: clamp(32px, 3vw, 42px); font-weight: 300; }
-		.portfolio-copy p { margin: 0 0 16px; font-size: clamp(17px, 1.6vw, 21px); font-weight: 300; line-height: 1.28; }
-		.portfolio-copy .pill-link { margin-top: 25px; }
-		.portfolio-grid { display: grid; grid-template-columns: 1fr .78fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: min(64vh, 500px); min-height: 390px; padding-left: 27px; border-left: 1px solid var(--border); }
-		.portfolio-grid img { width: 100%; height: 100%; min-height: 0; border-radius: 10px; object-fit: cover; }
-		.portfolio-grid img:first-child, .portfolio-grid img:last-child { grid-row: span 2; }
-		.portfolio-grid img:last-child { height: 100%; margin-top: 0; object-position: center; }
-		.portfolio-grid img { transition: filter .35s cubic-bezier(.2,.75,.25,1), transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .35s cubic-bezier(.2,.75,.25,1); }
-		.portfolio-grid img:hover { filter: saturate(1.08); box-shadow: 0 14px 28px rgba(23,22,21,.16); transform: scale(1.025); }
-		.contact { display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; color: #fffaf3; background: var(--contact-bg) url("Images/background2.jpg") center 43% / cover no-repeat; }
-		.contact::before { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgba(23,22,21,.52) 0%, rgba(23,22,21,.34) 34%, rgba(23,22,21,.4) 64%, rgba(23,22,21,.58) 100%), linear-gradient(90deg, rgba(23,22,21,.18), transparent 72%); }
-		.contact > * { position: relative; z-index: 1; }
-		.contact .brand { border-color: rgba(255,255,255,.82); }
-		:root[data-theme="dark"] .hero::after { background: linear-gradient(rgba(23,22,21,.78), rgba(23,22,21,.78)), linear-gradient(90deg, rgba(33,29,25,.25), transparent); }
-		:root[data-theme="dark"] .contact::before { background: linear-gradient(rgba(23,22,21,.78), rgba(23,22,21,.78)); }
-		.contact .section-topbar { position: relative; }
-		.contact-copy { padding: 0 38px 14vh; }
-		.contact-copy h2 { margin: 0; font-size: clamp(34px, 3.2vw, 44px); font-weight: 700; }
-		.contact-copy p { margin: 0; font-size: 20px; font-weight: 300; }
-		.contact-info { display: flex; justify-content: space-between; gap: 20px; padding: 12px 4%; border-top: 1px solid rgba(255,255,255,.38); font-size: 14px; font-weight: 500; }
-		.contact-info div { display: grid; gap: 8px; }
-		.contact-info .contact-social { text-align: right; }
-		.lightbox { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; background: rgba(20,19,17,.92); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
-		.lightbox.is-open { opacity: 1; visibility: visible; }
-		.lightbox img { max-width: min(100%, 980px); max-height: 86svh; object-fit: contain; }
-		.lightbox-close { position: absolute; top: 20px; right: 24px; width: 46px; height: 46px; color: white; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: transparent; font-size: 26px; cursor: pointer; }
-		.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-		html:not(.aos-ready) [data-aos] { opacity: 1 !important; transform: none !important; }
-		@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-		@keyframes fade-down { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
-		@media (max-width: 760px) {
-			.wrap { width: calc(100% - 38px); }
-			.hero { min-height: 680px; background-position: 52% center; }
-			.hero::before { background-position: 52% center; }
-			.topbar { padding-top: 20px; }
-			.brand { font-size: 16px; }
-			.menu-toggle { display: grid; place-items: center; position: relative; z-index: 4; }
-			.nav { position: absolute; inset: 0 0 auto; z-index: 3; width: auto; flex-direction: column; align-items: flex-start; gap: 24px; padding: 100px 24px 32px; border: 0; border-radius: 0; color: #fffaf3; background: rgba(35,32,28,.97); font-size: 17px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .2s ease; }
-			.nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
-			.hero-copy { width: min(100% - 40px, 1440px); padding-bottom: 70px; }
-			.hero-copy > p:last-of-type { font-size: 16px; }
-			.mock-section { min-height: 780px; }
-			.section-topbar { padding-top: 22px; }
-			.section-brand { font-size: 16px; }
-			.section-tools { font-size: 15px; }
-			.team { flex-direction: column; align-items: stretch; min-height: 0; }
-			.team-photo { position: relative; right: auto; bottom: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
-			.team-copy { width: auto; margin: 0 22px; padding: 100px 0 28px; align-self: auto; transform: none; }
-			.team h2 { font-size: 32px; }
-			.team p { font-size: 16px; }
-			.team .team-outro { margin-bottom: 20px; }
-			.pill-link { font-size: 16px; }
-			.studio-section { grid-template-columns: 1fr; min-height: unset; }
-			.studio-photo { height: 48vh; min-height: 330px; }
-			.studio-content { min-height: 650px; padding: 100px 24px 30px; }
-			.studio-content .section-topbar { padding-inline: 24px; }
-			.studio-content h2 { font-size: 32px; }
-			.studio-list { gap: 26px 15px; margin: 105px 0 auto; }
-			.studio-list strong { font-size: 16px; }
-			.studio-list span { font-size: 12px; }
-			.studio-quote { font-size: 14px; }
-			.services { min-height: 760px; }
-			.services-inner { width: calc(100% - 38px); padding-top: 115px; }
-			.services-title { font-size: 42px; }
-			.services-intro { font-size: 15px; }
-			.service-carousel { min-height: 420px; }
-			.service-card { display: none; width: 100%; height: 370px; }
-			.service-card[data-position="active"] { display: flex; left: 50%; width: min(82%, 390px); height: 370px; }
-			.carousel-arrow.prev { left: 0; }
-			.carousel-arrow.next { right: 0; }
-			.portfolio { grid-template-columns: 1fr; gap: 32px; padding: 100px 22px 50px; }
-			.portfolio-copy { padding: 0; }
-			.portfolio-copy h2 { font-size: 30px; }
-			.portfolio-copy p { font-size: 16px; }
-			.portfolio-grid { height: 400px; min-height: 0; padding-left: 0; border-left: 0; }
-			.contact { min-height: 760px; background-position: 52% center; }
-			.contact-copy { padding: 0 22px 22vh; }
-			.contact-copy h2 { font-size: 31px; }
-			.contact-copy p { font-size: 16px; }
-			.contact-info { padding: 12px 18px; font-size: 11px; }
-		}
-		@media (max-width: 420px) {
-			.team-photo { width: 100%; height: auto; }
-			.portfolio-grid { gap: 8px; height: 300px; }
-			.contact-info { font-size: 10px; }
-		}
-		@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-		@media (prefers-reduced-motion: reduce) { [data-aos] { opacity: 1 !important; transform: none !important; } }
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#746961">
+  <meta name="description" content="Nails Studio — простір догляду, естетики та красивого манікюру у Дніпрі.">
+  <title>Nails Studio — простір вашої краси</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23746961'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='serif' font-size='15' fill='%23fffaf3'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-	<header class="hero" id="home">
-		<div class="topbar wrap">
-			<a class="brand" href="#home" aria-label="Nails Studio, на головну">Nails Studio</a>
-		<button class="theme-toggle" type="button" aria-label="Перемкнути на темну тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Темна тема</span></button>
-			<button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav"><span></span></button>
-			<nav class="nav" id="main-nav" aria-label="Основна навігація">
-				<a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#gallery">Галерея</a><a href="#visit">Контакти</a>
-				<a class="search-link" href="#services" aria-label="Перейти до послуг"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></a>
-			</nav>
-		</div>
-		<div class="hero-copy wrap">
-			<h1>NAILS STUDIO —<span>простір вашої краси та естетики</span></h1>
-			<p>Ідеальний манікюр, професійний догляд та атмосфера релаксу,<br>на яку ви заслуговуєте.</p>
-		</div>
-	</header>
-	<main>
-		<section class="mock-section team" id="about">
-			<div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Про нас <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div>
-			<div class="team-copy" data-aos="fade-right" data-aos-duration="700"><h2>Наша команда —</h2><p>це сертифіковані майстри, які закохані у свою справу. Ми регулярно підвищуємо кваліфікацію у провідних академіях, стежимо за трендами та працюємо за найвищими міжнародними стандартами.</p><p class="team-outro">Понад 1000+ задоволених клієнтів вже довірили нам свій вибір. Станьте частиною нашої великої родини</p><a class="pill-link" href="#studio">Дізнатись більше <span class="lottie-icon" aria-hidden="true"><span class="lottie-fallback">⌄</span></span></a></div>
-			<img class="team-photo" src="Images/photo.jpeg" alt="Майстриня Nails Studio" loading="lazy" data-aos="fade-left" data-aos-duration="800">
-		</section>
-		<section class="mock-section studio-section" id="studio">
-			<img class="studio-photo" src="Images/studio.jpg" alt="Світлий інтер’єр студії манікюру" loading="lazy" data-aos="fade-right" data-aos-duration="800">
-			<div class="studio-content" data-aos="fade-left" data-aos-duration="700"><div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Про нашу студію <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div><h2>Досконалість у кожній деталі</h2><p class="studio-subtitle">любов у кожному дотику</p>
-				<ul class="studio-list"><li><strong>Преміальний сервіс</strong><span>Матеріали найвищого класу</span></li><li><strong>Затишна атмосфера</strong><span>Безкоштовні напої та частування</span></li><li><strong>Стерильні процедури</strong><span>Повна безпека та гігієна</span></li><li><strong>Естетика простору</strong><span>Розслаблення та відпочинок</span></li><li><strong>Кваліфіковані майстри</strong><span>Фахівці високого рівня</span></li><li><strong>Персональний підхід</strong><span>Турбота про кожного гостя</span></li></ul>
-				<p class="studio-quote">«Кожен візит створений так, щоб бути спокійним, особистим та розкішним — де винятковий сервіс поєднується зі щирою турботою.»</p>
-			</div>
-		</section>
-		<section class="mock-section services" id="services">
-			<div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Послуги <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div>
-			<div class="services-inner"><h2 class="services-title" data-aos="fade-up">ПОСЛУГИ</h2><p class="services-intro" data-aos="fade-up" data-aos-delay="100">Догляд, що підкреслює вашу природну красу та індивідуальність.<br>Професійний догляд за нігтями з акцентом на естетичність, безпеку та якість.</p><hr class="services-rule">
-				<div class="service-carousel" aria-label="Карусель послуг" data-aos="fade-up" data-aos-delay="150"><article class="service-card" data-position="prev"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><article class="service-card" data-position="active"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><article class="service-card" data-position="next"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><button class="carousel-arrow prev" type="button" aria-label="Попередня послуга">‹</button><button class="carousel-arrow next" type="button" aria-label="Наступна послуга">›</button></div>
-				<div class="carousel-dots" aria-label="Вибрати послугу"></div>
-			</div>
-		</section>
-		<section class="mock-section portfolio" id="gallery">
-			<div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Галерея <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div>
-			<div class="portfolio-copy" data-aos="fade-right"><h2>Портфоліо та естетика</h2><p>Ми віримо, що ідеальний манікюр — це не просто колір, а відчуття доглянутості та впевненості до кінчиків пальців. Тут зібрані наші улюблені роботи: від чистого нюду та витонченої класики до моделювання складних форм.</p><p>Обирайте дизайн, який відгукується саме Вам.</p><a class="pill-link" href="#visit">Записатися <span class="lottie-icon" aria-hidden="true"><span class="lottie-fallback">⌄</span></span></a></div>
-			<div class="portfolio-grid" data-aos="fade-left"><img src="Images/nails3.jpg" alt="Ніжний рожевий манікюр крупним планом" loading="lazy"><img src="Images/nails1.jpg" alt="Довгі нігті нюдового кольору" loading="lazy"><img src="Images/nails2.jpg" alt="Рожевий френч" loading="lazy"><img src="Images/nails4.jpg" alt="Манікюр насиченого винного відтінку" loading="lazy"></div>
-		</section>
-		<section class="mock-section contact" id="visit">
-			<div class="section-topbar wrap"><a class="brand" href="#home">Nails Studio</a><nav class="nav" aria-label="Навігація контактів"><a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#gallery">Галерея</a><a href="#visit">Контакти</a><a class="search-link" href="#services" aria-label="Перейти до послуг"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></a></nav></div>
-			<div class="contact-copy" data-aos="fade-up"><h2>ТВОЄ МІСТО КРАСИ В ДНІПРІ</h2><p>Забронюйте зручний час або слідкуйте за нашими новими<br>роботами в соцмережах</p></div>
-			<div class="contact-info"><div><span>м. Дніпро, вул. Центральна, 15 (у дворі, 2 поверх)</span><span>Пн-Нд: 9:00 – 20:00</span></div><div class="contact-social"><span>Instagram / Telegram</span><a href="tel:+380671234567">+38 (067) 123 45 67</a></div></div>
-		</section>
-	</main>
-	<div class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд фото" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Закрити перегляд">×</button><img src="" alt=""></div>
-	<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-	<script>
-		const themeToggle = document.querySelector('.theme-toggle');
-		const themeIcon = themeToggle.querySelector('.theme-icon');
-		const themeLabel = themeToggle.querySelector('.theme-label');
-		const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-		function setTheme(theme, save = true) {
-			const isDark = theme === 'dark';
-			document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-			themeToggle.setAttribute('aria-pressed', String(isDark));
-			themeToggle.setAttribute('aria-label', `Перемкнути на ${isDark ? 'світлу' : 'темну'} тему`);
-			themeIcon.textContent = isDark ? '☼' : '☾';
-			themeLabel.textContent = isDark ? 'Світла тема' : 'Темна тема';
-			themeColorMeta.content = isDark ? '#171615' : '#746961';
-			if (save) localStorage.setItem('nails-studio-theme', isDark ? 'dark' : 'light');
-		}
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+      <path d="m7 10 5 5 5-5"></path>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14m-5-5 5 5-5 5"></path>
+    </symbol>
+  </svg>
 
-		themeToggle.addEventListener('click', () => {
-			setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-		});
-		setTheme(localStorage.getItem('nails-studio-theme') === 'dark' ? 'dark' : 'light', false);
+  <header class="site-header" id="site-header">
+    <div class="topbar wrap">
+      <a class="brand" href="#home" aria-label="Nails Studio, на головну">Nails Studio</a>
 
-		if (window.AOS) {
-			AOS.init({
-				duration: 700,
-				easing: 'ease-out-cubic',
-				offset: 80,
-				once: true,
-				disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-			});
-			document.documentElement.classList.add('aos-ready');
-		}
+      <nav class="nav" id="main-nav" aria-label="Основна навігація">
+        <a href="#about">Команда</a>
+        <a href="#studio">Студія</a>
+        <a href="#services">Послуги</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#visit">Контакти</a>
+      </nav>
 
-		function createChevronAnimation(color) {
-			const [red, green, blue] = color.match(/\d+/g).slice(0, 3).map((channel) => Number(channel) / 255);
-			const easing = { x: 0.333, y: 0 };
-			const easingEnd = { x: 0.667, y: 1 };
-			return {
-				v: '5.7.4', fr: 30, ip: 0, op: 30, w: 24, h: 24, nm: 'CTA chevron', ddd: 0, assets: [],
-				layers: [{
-					ddd: 0, ind: 1, ty: 4, nm: 'Bouncing chevron', sr: 1,
-					ks: {
-						o: { a: 0, k: 100 }, r: { a: 0, k: 0 },
-						p: { a: 1, k: [
-							{ t: 0, s: [12, 9, 0], e: [12, 13, 0], o: easing, i: easingEnd },
-							{ t: 15, s: [12, 13, 0], e: [12, 9, 0], o: easing, i: easingEnd },
-							{ t: 30, s: [12, 9, 0] }
-						] },
-						a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] }
-					},
-					ao: 0,
-					shapes: [{
-						ty: 'gr', it: [
-							{ ty: 'sh', ks: { a: 0, k: { i: [[0, 0], [0, 0], [0, 0]], o: [[0, 0], [0, 0], [0, 0]], v: [[-5, -2], [0, 3], [5, -2]], c: false } } },
-							{ ty: 'st', c: { a: 0, k: [red, green, blue, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 2.2 }, lc: 2, lj: 2, ml: 4, hd: false },
-							{ ty: 'tr', p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 }, sk: { a: 0, k: 0 }, sa: { a: 0, k: 0 } }
-						]
-					}],
-					ip: 0, op: 30, st: 0, bm: 0
-				}],
-				markers: []
-			};
-		}
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Перемкнути на темну тему" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Темна тема</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-		if (window.lottie) {
-			document.querySelectorAll('.lottie-icon').forEach((icon) => {
-				const link = icon.closest('a');
-				const animation = lottie.loadAnimation({
-					container: icon,
-					renderer: 'svg',
-					loop: false,
-					autoplay: false,
-					animationData: createChevronAnimation(getComputedStyle(link).color)
-				});
-				animation.addEventListener('DOMLoaded', () => icon.classList.add('is-loaded'));
-				const play = () => animation.goToAndPlay(0, true);
-				link.addEventListener('mouseenter', play);
-				link.addEventListener('focus', play);
-			});
-		}
+  <section class="hero" id="home" data-header-tone="light">
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <p class="hero-kicker">Дніпро · Простір естетики та догляду</p>
+        <h1>
+          <span class="line-mask"><span>NAILS STUDIO —</span></span>
+          <span class="line-mask"><span>простір вашої краси та естетики</span></span>
+        </h1>
+        <p class="hero-lead">Ідеальний манікюр, професійний догляд та атмосфера релаксу, на яку ви заслуговуєте.</p>
 
-		const menuButton = document.querySelector('.menu-toggle');
-		const navigation = document.querySelector('#main-nav');
-		const lightbox = document.querySelector('.lightbox');
-		const lightboxImage = lightbox.querySelector('img');
-		const serviceItems = [
-			{ image: 'Images/nails1.jpg', title: 'Нарощування/моделювання', description: 'Створення витонченої довжини та ідеальної архітектури нігтів.' },
-			{ image: 'Images/nails2.jpg', title: 'Естетичне покриття', description: 'Безпечний манікюр, надання охайної форми та фінішне покриття.' },
-			{ image: 'Images/nails6.jpg', title: 'Апаратний манікюр', description: 'Делікатна обробка нігтів та кутикули з увагою до деталей.' },
-			{ image: 'Images/nails4.jpg', title: 'Дизайн нігтів', description: 'Від мінімалістичних акцентів до виразних відтінків.' },
-			{ image: 'Images/nails8.jpg', title: 'Догляд для рук', description: 'Доглянуті нігті, зволоження та приємний завершальний ритуал.' }
-		];
-		let activeService = 1;
-		const serviceCards = [...document.querySelectorAll('.service-card')];
-		const serviceDots = document.querySelector('.carousel-dots');
-		function renderServices() {
-			[-1, 0, 1].forEach((offset, index) => {
-				const serviceIndex = (activeService + offset + serviceItems.length) % serviceItems.length;
-				const item = serviceItems[serviceIndex];
-				const card = serviceCards[index];
-				card.dataset.position = offset === 0 ? 'active' : offset < 0 ? 'prev' : 'next';
-				card.querySelector('img').src = item.image;
-				card.querySelector('img').alt = item.title;
-				card.querySelector('h3').textContent = item.title;
-				card.querySelector('p').textContent = item.description;
-			});
-			serviceDots.replaceChildren(...serviceItems.map((_, index) => {
-				const dot = document.createElement('button');
-				dot.type = 'button';
-				dot.setAttribute('aria-label', `Послуга ${index + 1}`);
-				dot.setAttribute('aria-current', String(index === activeService));
-				dot.addEventListener('click', () => { activeService = index; renderServices(); });
-				return dot;
-			}));
-		}
-		renderServices();
-		document.querySelector('.carousel-arrow.prev').addEventListener('click', () => { activeService = (activeService - 1 + serviceItems.length) % serviceItems.length; renderServices(); });
-		document.querySelector('.carousel-arrow.next').addEventListener('click', () => { activeService = (activeService + 1) % serviceItems.length; renderServices(); });
-		menuButton.addEventListener('click', () => {
-			const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
-			menuButton.setAttribute('aria-expanded', String(!isExpanded));
-			menuButton.setAttribute('aria-label', isExpanded ? 'Відкрити меню' : 'Закрити меню');
-			navigation.classList.toggle('is-open', !isExpanded);
-		});
-		navigation.addEventListener('click', (event) => {
-			if (event.target.closest('a')) {
-				menuButton.setAttribute('aria-expanded', 'false');
-				menuButton.setAttribute('aria-label', 'Відкрити меню');
-				navigation.classList.remove('is-open');
-			}
-		});
-		function closeLightbox() { lightbox.classList.remove('is-open'); lightbox.setAttribute('aria-hidden', 'true'); lightboxImage.src = ''; }
-		lightbox.querySelector('button').addEventListener('click', closeLightbox);
-		document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeLightbox(); menuButton.setAttribute('aria-expanded', 'false'); navigation.classList.remove('is-open'); } });
-	</script>
+        <div class="hero-actions">
+          <a class="editorial-link editorial-link--hero magnetic" href="#services">
+            <span>Обрати послугу</span>
+            <svg class="pill-arrow pill-arrow--down" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+          </a>
+          <a class="hero-visit-link" href="#visit">
+            Записатися
+            <svg class="pill-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="hero-footnotes">
+          <div>
+            <span class="footnote-label">Студія</span>
+            <p>вул. Центральна, 15</p>
+          </div>
+          <div>
+            <span class="footnote-label">Графік</span>
+            <p>Щодня, 9:00 – 20:00</p>
+          </div>
+          <div>
+            <span class="footnote-label">Колекція</span>
+            <a href="#palette">100 відтінків покриття ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg class="hero-stamp" viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <path id="stamp-circle" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/>
+          </defs>
+          <text>
+            <textPath href="#stamp-circle">NAILS STUDIO · DNIPRO · ESTHETICS · CARE · </textPath>
+          </text>
+          <circle cx="70" cy="70" r="3.5"/>
+        </svg>
+
+        <div class="hero-arch">
+          <img src="Images/background1.jpg" alt="Ніжний нюдовий манікюр у Nails Studio">
+        </div>
+
+        <a class="hero-floating-note" href="#palette">
+          <span class="note-dots" aria-hidden="true">
+            <i style="background:#e9d6c9"></i>
+            <i style="background:#c9908a"></i>
+            <i style="background:#8f2d38"></i>
+          </span>
+          <span>100+ відтінків у палітрі</span>
+        </a>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Прокрутити нижче">
+      <span>Далі</span>
+      <span class="scroll-cue-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <main>
+    <section class="section team" id="about" data-header-tone="dark">
+      <div class="team-spread wrap">
+        <div class="team-copy" data-reveal="right">
+          <span class="section-tag">Майстри</span>
+          <h2>Наша команда —</h2>
+          <p class="team-lead">це сертифіковані майстри, які закохані у свою справу. Ми регулярно підвищуємо кваліфікацію у провідних академіях, стежимо за трендами та працюємо за найвищими міжнародними стандартами.</p>
+          <p class="team-quote">Понад тисяча задоволених гостей уже довірили нам свій образ — станьте частиною нашої історії.</p>
+
+          <a class="editorial-link magnetic" href="#studio">
+            <span>Познайомитись зі студією</span>
+            <svg class="pill-arrow pill-arrow--down" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+          </a>
+        </div>
+
+        <div class="team-visual">
+          <div class="team-media" data-reveal="clip">
+            <img class="team-photo" src="Images/photo.jpeg" alt="Майстриня Nails Studio" loading="lazy">
+          </div>
+          <span class="vertical-note" aria-hidden="true">Точність · Стерильність · Спокій</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-section" id="studio" data-header-tone="light">
+      <div class="studio-media" data-reveal="clip">
+        <img class="studio-photo" src="Images/studio.jpg" alt="Світлий інтер’єр студії манікюру" loading="lazy">
+      </div>
+
+      <div class="studio-content" data-reveal="left">
+        <div class="studio-header">
+          <h2>Досконалість у кожній деталі</h2>
+          <p class="studio-subtitle">любов у кожному дотику</p>
+        </div>
+
+        <ul class="studio-index">
+          <li data-reveal style="--stagger: 0">
+            <strong>Преміальний сервіс</strong>
+            <span>Матеріали найвищого класу</span>
+          </li>
+          <li data-reveal style="--stagger: 1">
+            <strong>Затишна атмосфера</strong>
+            <span>Безкоштовні напої та частування</span>
+          </li>
+          <li data-reveal style="--stagger: 2">
+            <strong>Стерильні процедури</strong>
+            <span>Повна безпека та гігієна</span>
+          </li>
+          <li data-reveal style="--stagger: 3">
+            <strong>Естетика простору</strong>
+            <span>Розслаблення та відпочинок</span>
+          </li>
+          <li data-reveal style="--stagger: 4">
+            <strong>Кваліфіковані майстри</strong>
+            <span>Фахівці високого рівня</span>
+          </li>
+          <li data-reveal style="--stagger: 5">
+            <strong>Персональний підхід</strong>
+            <span>Турбота про кожного гостя</span>
+          </li>
+        </ul>
+
+        <blockquote class="studio-quote" data-reveal>
+          «Кожен візит створений так, щоб бути спокійним, особистим та розкішним — де винятковий сервіс поєднується зі щирою турботою.»
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section services" id="services" data-header-tone="dark">
+      <div class="services-inner wrap">
+        <div class="services-head" data-reveal>
+          <h2 class="services-title">ПОСЛУГИ</h2>
+          <p class="services-intro">Догляд, що підкреслює вашу природну красу та індивідуальність.<br>Професійний догляд за нігтями з акцентом на естетичність, безпеку та якість.</p>
+        </div>
+
+        <div class="service-carousel" aria-label="Карусель послуг" data-reveal>
+          <article class="service-card" data-index="0" tabindex="0">
+            <img src="Images/nails1.jpg" alt="Нарощування та моделювання нігтів" loading="lazy">
+            <div class="service-card-copy">
+              <h3>Нарощування/моделювання</h3>
+              <p>Створення витонченої довжини та ідеальної архітектури нігтів.</p>
+            </div>
+          </article>
+          <article class="service-card" data-index="1" tabindex="0">
+            <img src="Images/nails2.jpg" alt="Естетичне покриття нігтів" loading="lazy">
+            <div class="service-card-copy">
+              <h3>Естетичне покриття</h3>
+              <p>Безпечний манікюр, надання охайної форми та фінішне покриття.</p>
+            </div>
+          </article>
+          <article class="service-card" data-index="2" tabindex="0">
+            <img src="Images/nails6.jpg" alt="Апаратний манікюр" loading="lazy">
+            <div class="service-card-copy">
+              <h3>Апаратний манікюр</h3>
+              <p>Делікатна обробка нігтів та кутикули з увагою до деталей.</p>
+            </div>
+          </article>
+          <article class="service-card" data-index="3" tabindex="0">
+            <img src="Images/nails4.jpg" alt="Дизайн нігтів" loading="lazy">
+            <div class="service-card-copy">
+              <h3>Дизайн нігтів</h3>
+              <p>Від мінімалістичних акцентів до виразних відтінків.</p>
+            </div>
+          </article>
+          <article class="service-card" data-index="4" tabindex="0">
+            <img src="Images/nails8.jpg" alt="Догляд для рук" loading="lazy">
+            <div class="service-card-copy">
+              <h3>Догляд для рук</h3>
+              <p>Доглянуті нігті, зволоження та приємний завершальний ритуал.</p>
+            </div>
+          </article>
+
+          <button class="carousel-arrow prev" type="button" aria-label="Попередня послуга">‹</button>
+          <button class="carousel-arrow next" type="button" aria-label="Наступна послуга">›</button>
+        </div>
+
+        <div class="carousel-dots" aria-label="Вибрати послугу"></div>
+
+        <div class="palette-deck" id="palette" data-reveal>
+          <div class="palette-studio">
+            <div class="palette-intro">
+              <span class="section-tag section-tag--light">Палітра &amp; 3D-глянець</span>
+              <h3>100 відтінків та 3D-флакон</h3>
+              <p>Проведіть курсором або пальцем по паличках-тіпсах — обраний пігмент миттєво наповнить флакон і перенесеться на нігті.</p>
+
+              <div class="shade-inspector" aria-live="polite">
+                <span class="shade-chip" id="shade-chip"></span>
+                <div>
+                  <strong id="shade-name">№ 047 · Рубіновий блиск</strong>
+                  <span id="shade-meta">Червоні &amp; Винні · #B81939</span>
+                </div>
+              </div>
+
+              <div class="model-controls" role="group" aria-label="Режими огляду 3D-моделі лаку">
+                <button class="text-tab is-active" type="button" data-polish-preset="spin">Авто-обертання</button>
+                <button class="text-tab" type="button" data-polish-preset="front">Фронтально</button>
+                <button class="text-tab" type="button" data-polish-preset="top">Блиск скла</button>
+              </div>
+            </div>
+
+            <div class="polish-stage">
+              <div class="polish-glow" aria-hidden="true"></div>
+              <div class="polish-rim" aria-hidden="true"></div>
+              <div class="polish-pedestal" aria-hidden="true"></div>
+              <model-viewer
+                id="polish-viewer"
+                src="models/nail-polish.glb"
+                alt="Інтерактивна 3D-модель флакона гель-лаку"
+                camera-controls
+                auto-rotate
+                auto-rotate-delay="0"
+                rotation-per-second="24deg"
+                disable-zoom
+                shadow-intensity="1.15"
+                shadow-softness="0.8"
+                exposure="1.05"
+                environment-image="neutral"
+                camera-orbit="25deg 74deg 0.38m"
+                interaction-prompt="none"
+                loading="eager">
+                <div class="model-loader" slot="poster">Завантаження 3D…</div>
+              </model-viewer>
+            </div>
+
+            <div class="hand-tryon">
+              <img src="Images/hand-tryon.png" alt="Примірка обраного відтінку лаку на руці" loading="lazy">
+              <svg class="hand-nails-svg" viewBox="0 0 780 780" aria-hidden="true">
+                <defs>
+                  <!-- Soft edge feather so gel-polish meets cuticle organically -->
+                  <filter id="nail-edge-soft" x="-6%" y="-6%" width="112%" height="112%">
+                    <feGaussianBlur stdDeviation="0.7"/>
+                  </filter>
+                  <!-- 3D convex nail dome shading per individual nail -->
+                  <radialGradient id="nail-depth" cx="44%" cy="44%" r="58%">
+                    <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+                    <stop offset="80%" stop-color="#140a08" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#0e0605" stop-opacity="0.48"/>
+                  </radialGradient>
+                  <!-- Crisp wet gel top-coat specular ribbon -->
+                  <linearGradient id="nail-shine-grad" x1="0" y1="0" x2="1" y2="0.2">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05"/>
+                    <stop offset="28%" stop-color="#ffffff" stop-opacity="0.88"/>
+                    <stop offset="68%" stop-color="#ffffff" stop-opacity="0.62"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="nail-rim-grad" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+
+                  <path id="nail-1" d="M 46.8,611.3 Q 47.0,608.4 48.1,605.8 Q 49.2,603.1 51.2,601.1 Q 53.2,599.0 54.8,597.1 Q 56.4,595.1 57.7,592.7 Q 59.0,590.3 60.4,587.4 Q 61.8,584.4 63.9,580.9 Q 65.9,577.5 69.1,574.2 Q 72.2,570.9 76.4,569.1 Q 80.5,567.3 85.0,567.4 Q 89.5,567.6 93.5,569.5 Q 97.5,571.4 100.6,574.7 Q 103.6,577.9 105.4,581.9 Q 107.2,585.9 107.6,590.1 Q 108.0,594.3 107.3,598.2 Q 106.6,602.1 105.5,605.3 Q 104.4,608.5 103.1,611.2 Q 101.8,613.8 100.5,616.0 Q 99.1,618.3 98.0,620.3 Q 96.8,622.3 95.9,624.5 Q 94.9,626.7 94.2,629.5 Q 93.4,632.3 92.5,636.2 Q 91.6,640.1 89.5,644.2 Q 87.4,648.4 83.9,651.0 Q 80.4,653.7 76.1,654.4 Q 71.9,655.1 67.6,654.4 Q 63.4,653.6 59.5,651.7 Q 55.7,649.7 52.6,646.7 Q 49.6,643.8 47.8,639.9 Q 46.1,636.0 45.8,631.9 Q 45.5,627.7 45.9,624.1 Q 46.2,620.4 46.4,617.3 Q 46.6,614.2 46.8,611.3 Z"/>
+                  <path id="nail-2" d="M 132.0,713.1 Q 133.7,710.1 135.3,707.5 Q 136.9,705.0 138.1,702.6 Q 139.2,700.2 140.3,697.7 Q 141.3,695.1 142.5,692.3 Q 143.6,689.4 145.1,685.8 Q 146.6,682.3 149.0,678.6 Q 151.4,674.8 155.0,671.9 Q 158.7,669.1 163.1,668.0 Q 167.5,666.9 172.0,667.5 Q 176.6,668.2 180.6,670.3 Q 184.6,672.5 187.8,675.7 Q 191.0,678.9 193.0,682.8 Q 195.0,686.7 195.6,690.9 Q 196.2,695.2 195.7,699.2 Q 195.2,703.2 194.2,706.6 Q 193.2,710.0 192.2,712.8 Q 191.2,715.7 190.0,718.2 Q 188.8,720.8 187.5,723.1 Q 186.2,725.3 185.1,727.7 Q 184.0,730.1 183.1,733.2 Q 182.2,736.4 181.1,740.5 Q 180.0,744.7 177.5,748.8 Q 175.1,752.9 171.2,755.2 Q 167.4,757.4 163.0,757.7 Q 158.5,758.0 154.2,757.1 Q 149.9,756.2 145.9,754.3 Q 141.9,752.3 138.6,749.5 Q 135.4,746.6 133.2,742.8 Q 131.1,739.1 130.2,735.0 Q 129.3,730.9 129.1,727.1 Q 128.9,723.3 129.6,719.7 Q 130.3,716.2 132.0,713.1 Z"/>
+                  <path id="nail-3" d="M 239.1,725.4 Q 240.6,722.1 243.3,719.6 Q 246.1,717.2 248.2,715.2 Q 250.2,713.2 251.5,711.0 Q 252.8,708.8 254.0,706.3 Q 255.2,703.8 256.8,700.9 Q 258.3,698.0 260.4,694.5 Q 262.5,691.1 265.7,687.9 Q 268.9,684.6 273.1,682.9 Q 277.2,681.2 281.7,681.3 Q 286.2,681.5 290.2,683.3 Q 294.3,685.2 297.5,688.2 Q 300.8,691.3 302.8,695.1 Q 304.9,699.0 305.6,703.2 Q 306.2,707.4 305.7,711.5 Q 305.2,715.5 303.9,718.9 Q 302.7,722.3 301.3,725.1 Q 299.9,727.9 298.7,730.3 Q 297.4,732.7 296.4,735.0 Q 295.4,737.3 294.5,739.8 Q 293.6,742.2 292.5,745.1 Q 291.4,747.9 290.0,751.3 Q 288.6,754.6 286.3,758.3 Q 284.0,762.0 280.5,764.6 Q 277.0,767.2 272.8,767.8 Q 268.6,768.5 264.4,767.8 Q 260.2,767.1 256.3,765.4 Q 252.3,763.7 249.0,761.1 Q 245.6,758.5 243.2,755.0 Q 240.8,751.6 239.6,747.6 Q 238.4,743.7 238.0,739.8 Q 237.6,736.0 237.7,732.3 Q 237.7,728.7 239.1,725.4 Z"/>
+                  <path id="nail-4" d="M 400.5,674.8 Q 402.2,672.3 403.5,670.3 Q 404.8,668.3 406.0,666.5 Q 407.2,664.7 408.3,663.0 Q 409.5,661.3 410.7,659.5 Q 411.8,657.7 413.1,655.7 Q 414.5,653.6 416.2,651.2 Q 417.9,648.8 420.3,646.3 Q 422.7,643.7 425.9,641.9 Q 429.1,640.0 432.8,639.5 Q 436.5,639.0 440.1,640.0 Q 443.7,641.0 446.7,643.1 Q 449.8,645.3 451.9,648.3 Q 454.0,651.4 454.8,655.0 Q 455.6,658.6 455.0,662.3 Q 454.4,665.9 453.0,669.0 Q 451.7,672.1 450.1,674.5 Q 448.6,676.9 447.0,678.7 Q 445.4,680.6 444.3,682.3 Q 443.3,684.0 442.6,686.0 Q 441.9,687.9 441.1,690.1 Q 440.2,692.3 439.1,695.0 Q 438.1,697.8 436.4,701.1 Q 434.7,704.4 431.9,706.6 Q 429.1,708.8 425.6,709.5 Q 422.2,710.3 418.6,710.0 Q 415.0,709.7 411.7,708.4 Q 408.3,707.1 405.4,705.0 Q 402.5,702.9 400.3,700.0 Q 398.1,697.2 396.9,694.0 Q 395.6,690.7 395.7,687.2 Q 395.8,683.7 397.3,680.5 Q 398.8,677.3 400.5,674.8 Z"/>
+
+                  <g id="hand-nails-shapes">
+                    <use href="#nail-1"/>
+                    <use href="#nail-2"/>
+                    <use href="#nail-3"/>
+                    <use href="#nail-4"/>
+                  </g>
+
+                  <g id="hand-nails-shine">
+                    <g transform="translate(74.8 610.0) rotate(-69.3)">
+                      <path d="M -28,-7 C -10,-12 12,-12 29,-7 C 24,-3 2,-4 -26,-2 Z" fill="url(#nail-shine-grad)"/>
+                      <path d="M -33,8 C -15,13 10,13 26,9 C 16,12 -14,12 -33,8 Z" fill="url(#nail-rim-grad)"/>
+                    </g>
+                    <g transform="translate(161.6 711.6) rotate(-70.7)">
+                      <path d="M -29,-7 C -10,-12 13,-12 30,-7 C 25,-3 2,-4 -27,-2 Z" fill="url(#nail-shine-grad)"/>
+                      <path d="M -34,8 C -16,13 11,13 27,9 C 16,12 -14,12 -34,8 Z" fill="url(#nail-rim-grad)"/>
+                    </g>
+                    <g transform="translate(271.5 724.0) rotate(-65.5)">
+                      <path d="M -28,-6.5 C -10,-11.5 12,-11.5 29,-6.5 C 24,-2.5 2,-3.5 -26,-1.5 Z" fill="url(#nail-shine-grad)"/>
+                      <path d="M -32,7.5 C -15,12 10,12 26,8.5 C 16,11.5 -14,11.5 -32,7.5 Z" fill="url(#nail-rim-grad)"/>
+                    </g>
+                    <g transform="translate(424.3 673.4) rotate(-58.0)">
+                      <path d="M -22,-5 C -8,-9 9,-9 23,-5 C 19,-2 2,-2.5 -21,-1 Z" fill="url(#nail-shine-grad)"/>
+                      <path d="M -25,6 C -12,9.5 8,9.5 20,6.5 C 12,9 -10,9 -25,6 Z" fill="url(#nail-rim-grad)"/>
+                    </g>
+                  </g>
+                </defs>
+
+                <g filter="url(#nail-edge-soft)">
+                  <use class="nail-paint nail-paint--multiply" href="#hand-nails-shapes"/>
+                  <use class="nail-paint nail-paint--chroma" href="#hand-nails-shapes"/>
+                </g>
+                <g class="nail-depth">
+                  <use href="#nail-1" fill="url(#nail-depth)"/>
+                  <use href="#nail-2" fill="url(#nail-depth)"/>
+                  <use href="#nail-3" fill="url(#nail-depth)"/>
+                  <use href="#nail-4" fill="url(#nail-depth)"/>
+                </g>
+                <use class="nail-shine" href="#hand-nails-shine"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="palette-stage" id="palette-stage" role="listbox" aria-label="Палітра зі 100 відтінків лаку"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="gallery" data-header-tone="light">
+      <div class="portfolio-inner wrap">
+        <div class="portfolio-copy" data-reveal="right">
+          <span class="section-tag">Роботи</span>
+          <h2>Портфоліо та естетика</h2>
+          <p>Ми віримо, що ідеальний манікюр — це не просто колір, а відчуття доглянутості та впевненості до кінчиків пальців. Тут зібрані наші улюблені роботи: від чистого нюду та витонченої класики до моделювання складних форм.</p>
+          <p>Обирайте дизайн, який відгукується саме Вам.</p>
+          <a class="editorial-link magnetic" href="#visit">
+            <span>Записатися на візит</span>
+            <svg class="pill-arrow pill-arrow--down" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+          </a>
+        </div>
+
+        <div class="portfolio-grid" data-reveal="left">
+          <button class="portfolio-item" type="button" aria-label="Переглянути фото: ніжний рожевий манікюр крупним планом">
+            <img src="Images/nails3.jpg" alt="Ніжний рожевий манікюр крупним планом" loading="lazy">
+            <span class="portfolio-cap">Ніжний нюд</span>
+          </button>
+          <button class="portfolio-item" type="button" aria-label="Переглянути фото: молочний квадратний манікюр">
+            <img src="Images/nails8.jpg" alt="Молочний квадратний манікюр" loading="lazy">
+            <span class="portfolio-cap">Молочна класика</span>
+          </button>
+          <button class="portfolio-item" type="button" aria-label="Переглянути фото: манікюр насиченого винного відтінку">
+            <img src="Images/nails4.jpg" alt="Манікюр насиченого винного відтінку" loading="lazy">
+            <span class="portfolio-cap">Глибокий винний</span>
+          </button>
+          <button class="portfolio-item" type="button" aria-label="Переглянути фото: класичний білий френч">
+            <img src="Images/nails6.jpg" alt="Класичний білий френч" loading="lazy">
+            <span class="portfolio-cap">Класичний френч</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-room" id="visit" data-header-tone="dark">
+    <model-viewer
+      id="salon-viewer"
+      class="room-backdrop"
+      src="models/salon.glb"
+      alt="Інтер’єр студії Nails Studio у 3D"
+      camera-controls
+      disable-zoom
+      shadow-intensity="0.85"
+      shadow-softness="0.9"
+      exposure="1.02"
+      environment-image="neutral"
+      camera-target="-24m 122m 0m"
+      camera-orbit="-38deg 76deg 196m"
+      min-camera-orbit="-58deg 66deg 165m"
+      max-camera-orbit="-18deg 88deg 215m"
+      field-of-view="33deg"
+      interaction-prompt="none"
+      loading="lazy">
+    </model-viewer>
+
+    <div class="room-scrim" aria-hidden="true"></div>
+
+    <div class="contact-overlay wrap">
+      <div class="contact-editorial" data-reveal="right">
+        <span class="section-tag section-tag--light">Запрошуємо в гості</span>
+        <h2>Твоє місце краси в Дніпрі</h2>
+        <p class="contact-note">Завітайте за спокійним сервісом або покрутіть простір студії прямо на фоні.</p>
+
+        <a class="contact-phone" href="tel:+380671234567">+38 (067) 123 45 67</a>
+
+        <div class="contact-meta">
+          <div>
+            <span class="meta-label">Де нас знайти</span>
+            <p>м. Дніпро, вул. Центральна, 15<br>у дворі, 2 поверх</p>
+          </div>
+          <div>
+            <span class="meta-label">Відчинені щодня</span>
+            <p>Пн–Нд · 9:00 – 20:00</p>
+            <div class="social-links">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+              <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-bar">
+        <span class="contact-sign">Nails Studio · Дніпро</span>
+        <div class="room-angles" role="group" aria-label="Ракурси 3D-інтер’єру">
+          <button class="text-tab is-active" type="button" data-salon-view="-38deg 76deg 196m|-24m 122m 0m">Лаунж-зона</button>
+          <button class="text-tab" type="button" data-salon-view="-22deg 80deg 180m|0m 125m 20m">Вікно та світло</button>
+          <button class="text-tab" type="button" data-salon-view="-52deg 74deg 195m|-44m 130m -24m">Атмосфера залу</button>
+        </div>
+        <span class="room-hint">Потягніть фон, щоб озирнутись</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд фото" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Закрити перегляд">×</button>
+    <button class="lightbox-nav lightbox-nav--prev" type="button" aria-label="Попереднє фото">‹</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-nav--next" type="button" aria-label="Наступне фото">›</button>
+  </div>
 </body>
 </html>
