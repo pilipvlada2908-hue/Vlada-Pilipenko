@@ -9,28 +9,91 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 	<style>
-		:root { color-scheme: light; --ink: #171615; --paper: #e8dfce; --cream: #f4eee4; --taupe: #746961; --olive: #776d58; --sans: "Roboto", sans-serif; }
+		:root {
+			color-scheme: light;
+			--ink: #171615;
+			--paper: #e8dfce;
+			--cream: #f4eee4;
+			--taupe: #746961;
+			--olive: #776d58;
+			--page-bg: #fffaf3;
+			--text-primary: #171615;
+			--text-muted: #625951;
+			--surface: #f4eee4;
+			--surface-raised: #e8dfce;
+			--brand: #746961;
+			--brand-strong: #615951;
+			--border: #c9c0af;
+			--team-bg: #746961;
+			--studio-bg: #f4eee4;
+			--studio-text: #625643;
+			--services-bg: #70634d;
+			--services-text: #fffaf3;
+			--service-card-bg: #ddd2bd;
+			--service-card-text: #514632;
+			--portfolio-bg: #e6ddc9;
+			--portfolio-text: #282520;
+			--contact-bg: #615951;
+			--toggle-bg: #615951;
+			--toggle-fg: #fffaf3;
+			--toggle-border: #fffaf3;
+			--hero-text: #171615;
+			--hero-border: rgba(23,22,21,.72);
+			--hero-control-bg: rgba(244,238,228,.88);
+			--sans: "Roboto", sans-serif;
+		}
+		:root[data-theme="dark"] {
+			color-scheme: dark;
+			--page-bg: #171615;
+			--text-primary: #f4eee4;
+			--text-muted: #c9bcaa;
+			--surface: #292623;
+			--surface-raised: #34302c;
+			--brand: #b9aa99;
+			--brand-strong: #d2c5b5;
+			--border: #514a43;
+			--team-bg: #292623;
+			--studio-bg: #171615;
+			--studio-text: #f4eee4;
+			--services-bg: #292623;
+			--services-text: #f4eee4;
+			--service-card-bg: #34302c;
+			--service-card-text: #f4eee4;
+			--portfolio-bg: #171615;
+			--portfolio-text: #f4eee4;
+			--contact-bg: #615951;
+			--toggle-bg: #34302c;
+			--toggle-fg: #f4eee4;
+			--toggle-border: #b9aa99;
+			--hero-text: #f4eee4;
+			--hero-border: rgba(255,255,255,.82);
+			--hero-control-bg: rgba(23,22,21,.65);
+		}
 		* { box-sizing: border-box; }
 		html { scroll-behavior: smooth; }
-		body { margin: 0; color: var(--ink); font-family: var(--sans); }
+		body { margin: 0; color: var(--text-primary); background: var(--page-bg); font-family: var(--sans); transition: color .25s ease, background-color .25s ease; }
 		a { color: inherit; text-decoration: none; }
 		button { font: inherit; }
 		img { display: block; max-width: 100%; }
 		.wrap { width: min(100% - 88px, 1440px); margin-inline: auto; }
-		.hero { position: relative; isolation: isolate; display: flex; height: 100svh; min-height: 620px; flex-direction: column; justify-content: space-between; overflow: hidden; color: #fffaf3; background: #766a60; }
+		.hero { position: relative; isolation: isolate; display: flex; height: 100svh; min-height: 620px; flex-direction: column; justify-content: space-between; overflow: hidden; color: var(--hero-text); background: var(--contact-bg); }
 		.hero::before { position: absolute; z-index: -1; inset: 0; content: ""; background: url("Images/background1.jpg") center 48% / cover no-repeat; transform: scaleX(-1); }
-		.hero::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, rgba(33,29,25,.47), rgba(33,29,25,.18) 65%, rgba(33,29,25,.32)), linear-gradient(0deg, rgba(25,22,20,.52), transparent 58%); }
+		.hero::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(180deg, rgba(244,238,228,.56) 0%, rgba(244,238,228,.34) 22%, rgba(244,238,228,.18) 44%, rgba(244,238,228,.18) 54%, rgba(244,238,228,.3) 65%, rgba(244,238,228,.54) 82%, rgba(244,238,228,.54) 100%), linear-gradient(90deg, rgba(244,238,228,.16), transparent 72%); }
 		.topbar, .section-topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 		.topbar { padding-top: 32px; }
-		.brand { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 11px; border: 1px solid rgba(255,255,255,.82); border-radius: 30px; font-size: 20px; font-weight: 300; }
-		.nav { display: flex; position: absolute; inset: 20px 44px auto auto; z-index: 3; width: 280px; flex-direction: column; align-items: flex-start; gap: 18px; padding: 68px 24px 24px; border: 1px solid rgba(255,255,255,.38); border-radius: 18px; background: rgba(35,32,28,.97); font-size: 17px; font-weight: 300; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .2s ease; }
-		.nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+		.brand { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 11px; border: 1px solid var(--hero-border); border-radius: 30px; font-size: 20px; font-weight: 300; }
+		.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 13px; border: 1px solid var(--toggle-border); border-radius: 999px; color: var(--toggle-fg); background: var(--toggle-bg); font-size: 14px; cursor: pointer; }
+		.theme-toggle:hover { filter: brightness(1.12); }
+		.theme-toggle:focus-visible, .menu-toggle:focus-visible, .nav a:focus-visible, .pill-link:focus-visible, .carousel-arrow:focus-visible, .carousel-dots button:focus-visible { outline: 3px solid #fffaf3; outline-offset: 3px; box-shadow: 0 0 0 6px #171615; }
+		.theme-icon { font-size: 17px; line-height: 1; }
+		.nav { display: flex; align-items: center; gap: 20px; font-size: 20px; font-weight: 300; }
 		.nav a { transition: opacity .2s ease; }
-		.nav a:hover { opacity: .7; }
+		.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 		.search-link { display: grid; width: 26px; height: 26px; place-items: center; }
 		.search-link svg, .section-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
-		.menu-toggle { display: grid; position: relative; z-index: 4; width: 42px; height: 42px; place-items: center; color: white; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: transparent; cursor: pointer; }
+		.menu-toggle { display: none; position: relative; z-index: 4; width: 42px; height: 42px; place-items: center; color: var(--hero-text); border: 1px solid var(--hero-border); border-radius: 50%; background: var(--hero-control-bg); cursor: pointer; }
 		.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 15px; height: 1px; background: currentColor; }
 		.menu-toggle span { position: relative; }
 		.menu-toggle span::before, .menu-toggle span::after { position: absolute; left: 0; content: ""; }
@@ -40,63 +103,70 @@
 		.hero-copy .eyebrow, .hero-copy .text-link, .hero-note { display: none; }
 		h1 { margin: 0; font-size: clamp(42px, 4vw, 52px); font-weight: 300; line-height: 1.05; }
 		h1 span { display: block; max-width: 780px; margin-top: 4px; font-size: clamp(30px, 3.3vw, 42px); font-weight: 300; line-height: 1.15; }
-		.hero-copy > p:last-of-type { max-width: 700px; margin: 8px 0 0; color: rgba(255,255,255,.72); font-size: 20px; font-weight: 300; line-height: 1.28; }
+		.hero-copy > p:last-of-type { max-width: 700px; margin: 8px 0 0; color: var(--hero-text); font-size: 20px; font-weight: 300; line-height: 1.28; }
 		.mock-section { position: relative; min-height: 100svh; overflow: hidden; }
 		.section-topbar { position: absolute; z-index: 3; inset: 0 0 auto; padding-top: 30px; color: inherit; }
 		.section-brand { font-size: 20px; font-weight: 300; }
 		.section-tools { display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 300; }
-		.team { display: flex; align-items: center; color: #f6f2ec; background: #746961; }
-		.team-copy { position: relative; z-index: 1; width: min(46%, 700px); margin-left: max(44px, calc((100% - 1440px) / 2)); transform: translateY(-3vh); }
+		.team { display: flex; align-items: center; color: var(--services-text); background: var(--team-bg); }
+		.team-copy { position: relative; z-index: 1; width: min(44%, 700px); margin-left: max(44px, calc((100% - 1440px) / 2)); transform: translateY(-3vh); }
 		.team h2 { margin: 0 0 6px; font-size: clamp(34px, 3vw, 44px); font-weight: 300; }
 		.team p { margin: 0 0 22px; font-size: clamp(17px, 1.6vw, 21px); font-weight: 300; line-height: 1.24; }
 		.team .team-outro { margin-bottom: 38px; }
 		.pill-link { display: inline-flex; align-items: center; gap: 14px; padding: 6px 18px; border: 1px solid currentColor; border-radius: 30px; font-size: 19px; line-height: 1; }
-		.pill-link span { font-size: 22px; }
-		.team-photo { position: absolute; right: 0; bottom: 0; width: min(48%, 700px); height: 95%; object-fit: contain; object-position: center bottom; }
-		.studio-section { display: grid; grid-template-columns: 44% 56%; color: #746750; background: var(--cream); }
+		.pill-link > span:not(.lottie-icon) { font-size: 22px; transform: translateY(-4px); }
+		.lottie-icon { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; }
+		.lottie-icon svg path { stroke: currentColor !important; }
+		.lottie-fallback { font-size: 22px; line-height: 1; transform: translateY(-4px); }
+		.lottie-icon.is-loaded .lottie-fallback { display: none; }
+		.team-photo { position: absolute; right: 0; bottom: 0; width: 50%; height: 100%; object-fit: cover; object-position: center; }
+		.studio-section { display: grid; grid-template-columns: 44% 56%; color: var(--studio-text); background: var(--studio-bg); }
 		.studio-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 		.studio-content { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 110px clamp(36px, 4vw, 70px) 48px; }
 		.studio-content .section-topbar { right: 0; left: 0; width: auto; padding-inline: clamp(36px, 4vw, 70px); }
 		.studio-content h2 { margin: 0; font-size: clamp(34px, 3vw, 46px); font-weight: 700; }
 		.studio-subtitle { margin: -4px 0 0; font-size: 18px; font-style: italic; font-weight: 300; }
-		.studio-list { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 32px; margin: 90px 0 auto; padding: 0; list-style: none; }
+		.studio-list { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 32px; margin: 170px 0 auto; padding: 0; list-style: none; }
 		.studio-list li { position: relative; padding-left: 24px; }
 		.studio-list li::before { position: absolute; top: -1px; left: 0; content: "•"; font-size: 24px; }
 		.studio-list strong { display: block; font-size: clamp(18px, 1.8vw, 25px); font-weight: 500; line-height: 1.1; }
 		.studio-list span { display: block; font-size: 14px; font-style: italic; font-weight: 300; }
-		.studio-quote { margin: 48px 0 0; padding: 16px 5px 0; border-top: 1px solid rgba(116,103,80,.5); font-size: 16px; font-style: italic; font-weight: 300; }
-		.services { min-height: 100svh; color: #f3eee6; background: var(--olive); }
+		.studio-quote { margin: 48px 0 0; padding: 16px 5px 0; border-top: 1px solid var(--border); font-size: 16px; font-style: italic; font-weight: 300; }
+		.services { min-height: 100svh; color: var(--services-text); background: var(--services-bg); }
 		.services-inner { width: min(100% - 110px, 1220px); margin: 0 auto; padding: 92px 0 42px; text-align: center; }
 		.services-title { margin: 0; font-size: clamp(46px, 5vw, 60px); font-weight: 700; }
 		.services-intro { margin: 8px 0 18px; font-size: clamp(16px, 1.6vw, 21px); font-style: italic; font-weight: 300; line-height: 1.22; }
-		.services-rule { height: 1px; margin-bottom: 35px; border: 0; background: rgba(243,238,230,.55); }
+		.services-rule { height: 1px; margin-bottom: 35px; border: 0; background: currentColor; opacity: .7; }
 		.service-carousel { position: relative; min-height: 435px; }
-		.service-card { position: absolute; top: 50%; display: flex; flex-direction: column; overflow: hidden; width: min(24%, 290px); height: 270px; border-radius: 10px; color: #75684f; background: #ddd2bd; transform: translateY(-50%); transition: width .3s ease, height .3s ease; }
-		.service-card[data-position="prev"] { left: 0; opacity: .8; }
+		.service-card { position: absolute; top: 50%; display: flex; flex-direction: column; overflow: hidden; width: min(24%, 290px); height: 270px; border-radius: 10px; color: var(--service-card-text); background: var(--service-card-bg); transform: translateY(-50%); transition: width .3s ease, height .3s ease; }
+		.service-card[data-position="prev"] { left: 0; }
 		.service-card[data-position="active"] { left: 50%; width: min(36%, 420px); height: 400px; transform: translate(-50%, -50%); }
-		.service-card[data-position="next"] { right: 0; opacity: .8; }
+		.service-card[data-position="next"] { right: 0; }
 		.service-card img { width: 100%; height: 76%; object-fit: cover; }
 		.service-card-copy { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 8px 12px; }
 		.service-card h3 { margin: 0 0 3px; font-size: clamp(15px, 1.7vw, 24px); font-weight: 700; line-height: 1.1; text-transform: uppercase; }
 		.service-card p { margin: 0; font-size: 12px; font-style: italic; font-weight: 300; line-height: 1.2; }
-		.carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; color: var(--olive); background: rgba(244,239,229,.5); font-size: 25px; cursor: pointer; transform: translateY(-50%); }
+		.carousel-arrow { position: absolute; z-index: 2; top: 50%; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--services-bg); border-radius: 50%; color: var(--services-bg); background: var(--services-text); font-size: 25px; cursor: pointer; transform: translateY(-50%); }
 		.carousel-arrow.prev { left: 28%; }
 		.carousel-arrow.next { right: 28%; }
 		.carousel-dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0 0; }
-		.carousel-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(243,238,230,.55); cursor: pointer; }
-		.carousel-dots button[aria-current="true"] { width: 12px; height: 12px; margin-top: -2px; background: #f3eee6; }
-		.portfolio { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; min-height: 100svh; padding: 100px max(4%, calc((100% - 1440px) / 2)); color: #282520; background: #e6ddc9; }
+		.carousel-dots button { width: 10px; height: 10px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; cursor: pointer; }
+		.carousel-dots button[aria-current="true"] { width: 12px; height: 12px; margin-top: -1px; background: currentColor; }
+		.portfolio { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; min-height: 100svh; padding: 100px max(4%, calc((100% - 1440px) / 2)); color: var(--portfolio-text); background: var(--portfolio-bg); }
 		.portfolio-copy { padding-right: 28px; }
 		.portfolio-copy h2 { margin: 0 0 18px; font-size: clamp(32px, 3vw, 42px); font-weight: 300; }
 		.portfolio-copy p { margin: 0 0 16px; font-size: clamp(17px, 1.6vw, 21px); font-weight: 300; line-height: 1.28; }
 		.portfolio-copy .pill-link { margin-top: 25px; }
-		.portfolio-grid { display: grid; grid-template-columns: 1fr .78fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: min(64vh, 500px); min-height: 390px; padding-left: 27px; border-left: 1px solid rgba(67,61,51,.55); }
+		.portfolio-grid { display: grid; grid-template-columns: 1fr .78fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: min(64vh, 500px); min-height: 390px; padding-left: 27px; border-left: 1px solid var(--border); }
 		.portfolio-grid img { width: 100%; height: 100%; min-height: 0; border-radius: 10px; object-fit: cover; }
 		.portfolio-grid img:first-child, .portfolio-grid img:last-child { grid-row: span 2; }
 		.portfolio-grid img:last-child { height: 100%; margin-top: 0; object-position: center; }
-		.contact { display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; color: #fffaf3; background: #615951 url("Images/background2.jpg") center 43% / cover no-repeat; }
-		.contact::before { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgba(33,29,27,.62), rgba(33,29,27,.22) 72%), linear-gradient(0deg, rgba(25,22,20,.62), transparent 40%); }
+		.contact { display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; color: #fffaf3; background: var(--contact-bg) url("Images/background2.jpg") center 43% / cover no-repeat; }
+		.contact::before { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgba(23,22,21,.52) 0%, rgba(23,22,21,.34) 34%, rgba(23,22,21,.4) 64%, rgba(23,22,21,.58) 100%), linear-gradient(90deg, rgba(23,22,21,.18), transparent 72%); }
 		.contact > * { position: relative; z-index: 1; }
+		.contact .brand { border-color: rgba(255,255,255,.82); }
+		:root[data-theme="dark"] .hero::after { background: linear-gradient(rgba(23,22,21,.78), rgba(23,22,21,.78)), linear-gradient(90deg, rgba(33,29,25,.25), transparent); }
+		:root[data-theme="dark"] .contact::before { background: linear-gradient(rgba(23,22,21,.78), rgba(23,22,21,.78)); }
 		.contact .section-topbar { position: relative; }
 		.contact-copy { padding: 0 38px 14vh; }
 		.contact-copy h2 { margin: 0; font-size: clamp(34px, 3.2vw, 44px); font-weight: 700; }
@@ -109,6 +179,7 @@
 		.lightbox img { max-width: min(100%, 980px); max-height: 86svh; object-fit: contain; }
 		.lightbox-close { position: absolute; top: 20px; right: 24px; width: 46px; height: 46px; color: white; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: transparent; font-size: 26px; cursor: pointer; }
 		.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+		html:not(.aos-ready) [data-aos] { opacity: 1 !important; transform: none !important; }
 		@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 		@media (max-width: 760px) {
 			.wrap { width: calc(100% - 38px); }
@@ -117,7 +188,7 @@
 			.topbar { padding-top: 20px; }
 			.brand { font-size: 16px; }
 			.menu-toggle { display: grid; place-items: center; position: relative; z-index: 4; }
-			.nav { position: absolute; inset: 0 0 auto; z-index: 3; width: auto; flex-direction: column; align-items: flex-start; gap: 24px; padding: 100px 24px 32px; border: 0; border-radius: 0; background: rgba(35,32,28,.97); font-size: 17px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .2s ease; }
+			.nav { position: absolute; inset: 0 0 auto; z-index: 3; width: auto; flex-direction: column; align-items: flex-start; gap: 24px; padding: 100px 24px 32px; border: 0; border-radius: 0; color: #fffaf3; background: rgba(35,32,28,.97); font-size: 17px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .2s ease; }
 			.nav.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
 			.hero-copy { width: min(100% - 40px, 1440px); padding-bottom: 70px; }
 			.hero-copy > p:last-of-type { font-size: 16px; }
@@ -125,9 +196,9 @@
 			.section-topbar { padding-top: 22px; }
 			.section-brand { font-size: 16px; }
 			.section-tools { font-size: 15px; }
-			.team { align-items: flex-end; min-height: 850px; }
-			.team-photo { right: -9%; width: 82%; height: 66%; }
-			.team-copy { width: auto; margin: 0 22px; padding: 100px 0 34px; align-self: flex-start; transform: none; }
+			.team { flex-direction: column; align-items: stretch; min-height: 0; }
+			.team-photo { position: relative; right: auto; bottom: auto; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
+			.team-copy { width: auto; margin: 0 22px; padding: 100px 0 28px; align-self: auto; transform: none; }
 			.team h2 { font-size: 32px; }
 			.team p { font-size: 16px; }
 			.team .team-outro { margin-bottom: 20px; }
@@ -137,7 +208,7 @@
 			.studio-content { min-height: 650px; padding: 100px 24px 30px; }
 			.studio-content .section-topbar { padding-inline: 24px; }
 			.studio-content h2 { font-size: 32px; }
-			.studio-list { gap: 26px 15px; margin: 55px 0 auto; }
+			.studio-list { gap: 26px 15px; margin: 105px 0 auto; }
 			.studio-list strong { font-size: 16px; }
 			.studio-list span { font-size: 12px; }
 			.studio-quote { font-size: 14px; }
@@ -162,18 +233,19 @@
 			.contact-info { padding: 12px 18px; font-size: 11px; }
 		}
 		@media (max-width: 420px) {
-			.team { min-height: 900px; }
-			.team-photo { width: 90%; height: 58%; }
+			.team-photo { width: 100%; height: auto; }
 			.portfolio-grid { gap: 8px; height: 300px; }
 			.contact-info { font-size: 10px; }
 		}
 		@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+		@media (prefers-reduced-motion: reduce) { [data-aos] { opacity: 1 !important; transform: none !important; } }
 	</style>
 </head>
 <body>
 	<header class="hero" id="home">
 		<div class="topbar wrap">
 			<a class="brand" href="#home" aria-label="Nails Studio, на головну">Nails Studio</a>
+		<button class="theme-toggle" type="button" aria-label="Перемкнути на темну тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Темна тема</span></button>
 			<button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="main-nav"><span></span></button>
 			<nav class="nav" id="main-nav" aria-label="Основна навігація">
 				<a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#gallery">Галерея</a><a href="#visit">Контакти</a>
@@ -188,36 +260,118 @@
 	<main>
 		<section class="mock-section team" id="about">
 			<div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Про нас <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div>
-			<div class="team-copy"><h2>Наша команда —</h2><p>це сертифіковані майстри, які закохані у свою справу. Ми регулярно підвищуємо кваліфікацію у провідних академіях, стежимо за трендами та працюємо за найвищими міжнародними стандартами.</p><p class="team-outro">Понад 1000+ задоволених клієнтів вже довірили нам свій вибір. Станьте частиною нашої великої родини</p><a class="pill-link" href="#studio">Дізнатись більше <span aria-hidden="true">⌄</span></a></div>
-			<img class="team-photo" src="Images/photo.jpeg" alt="Майстриня Nails Studio" loading="lazy">
+			<div class="team-copy" data-aos="fade-right" data-aos-duration="700"><h2>Наша команда —</h2><p>це сертифіковані майстри, які закохані у свою справу. Ми регулярно підвищуємо кваліфікацію у провідних академіях, стежимо за трендами та працюємо за найвищими міжнародними стандартами.</p><p class="team-outro">Понад 1000+ задоволених клієнтів вже довірили нам свій вибір. Станьте частиною нашої великої родини</p><a class="pill-link" href="#studio">Дізнатись більше <span class="lottie-icon" aria-hidden="true"><span class="lottie-fallback">⌄</span></span></a></div>
+			<img class="team-photo" src="Images/photo.jpeg" alt="Майстриня Nails Studio" loading="lazy" data-aos="fade-left" data-aos-duration="800">
 		</section>
 		<section class="mock-section studio-section" id="studio">
-			<img class="studio-photo" src="Images/studio.jpg" alt="Світлий інтер’єр студії манікюру" loading="lazy">
-			<div class="studio-content"><div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Про нашу студію <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div><h2>Досконалість у кожній деталі</h2><p class="studio-subtitle">любов у кожному дотику</p>
+			<img class="studio-photo" src="Images/studio.jpg" alt="Світлий інтер’єр студії манікюру" loading="lazy" data-aos="fade-right" data-aos-duration="800">
+			<div class="studio-content" data-aos="fade-left" data-aos-duration="700"><div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Про нашу студію <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div><h2>Досконалість у кожній деталі</h2><p class="studio-subtitle">любов у кожному дотику</p>
 				<ul class="studio-list"><li><strong>Преміальний сервіс</strong><span>Матеріали найвищого класу</span></li><li><strong>Затишна атмосфера</strong><span>Безкоштовні напої та частування</span></li><li><strong>Стерильні процедури</strong><span>Повна безпека та гігієна</span></li><li><strong>Естетика простору</strong><span>Розслаблення та відпочинок</span></li><li><strong>Кваліфіковані майстри</strong><span>Фахівці високого рівня</span></li><li><strong>Персональний підхід</strong><span>Турбота про кожного гостя</span></li></ul>
 				<p class="studio-quote">«Кожен візит створений так, щоб бути спокійним, особистим та розкішним — де винятковий сервіс поєднується зі щирою турботою.»</p>
 			</div>
 		</section>
 		<section class="mock-section services" id="services">
 			<div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Послуги <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div>
-			<div class="services-inner"><h2 class="services-title">ПОСЛУГИ</h2><p class="services-intro">Догляд, що підкреслює вашу природну красу та індивідуальність.<br>Професійний догляд за нігтями з акцентом на естетичність, безпеку та якість.</p><hr class="services-rule">
-				<div class="service-carousel" aria-label="Карусель послуг"><article class="service-card" data-position="prev"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><article class="service-card" data-position="active"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><article class="service-card" data-position="next"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><button class="carousel-arrow prev" type="button" aria-label="Попередня послуга">‹</button><button class="carousel-arrow next" type="button" aria-label="Наступна послуга">›</button></div>
+			<div class="services-inner"><h2 class="services-title" data-aos="fade-up">ПОСЛУГИ</h2><p class="services-intro" data-aos="fade-up" data-aos-delay="100">Догляд, що підкреслює вашу природну красу та індивідуальність.<br>Професійний догляд за нігтями з акцентом на естетичність, безпеку та якість.</p><hr class="services-rule">
+				<div class="service-carousel" aria-label="Карусель послуг" data-aos="fade-up" data-aos-delay="150"><article class="service-card" data-position="prev"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><article class="service-card" data-position="active"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><article class="service-card" data-position="next"><img alt=""><div class="service-card-copy"><h3></h3><p></p></div></article><button class="carousel-arrow prev" type="button" aria-label="Попередня послуга">‹</button><button class="carousel-arrow next" type="button" aria-label="Наступна послуга">›</button></div>
 				<div class="carousel-dots" aria-label="Вибрати послугу"></div>
 			</div>
 		</section>
 		<section class="mock-section portfolio" id="gallery">
 			<div class="section-topbar wrap"><a class="section-brand" href="#home">Nails Studio</a><div class="section-tools">Галерея <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></div></div>
-			<div class="portfolio-copy"><h2>Портфоліо та естетика</h2><p>Ми віримо, що ідеальний манікюр — це не просто колір, а відчуття доглянутості та впевненості до кінчиків пальців. Тут зібрані наші улюблені роботи: від чистого нюду та витонченої класики до моделювання складних форм.</p><p>Обирайте дизайн, який відгукується саме Вам.</p><a class="pill-link" href="#visit">Записатися <span aria-hidden="true">⌄</span></a></div>
-			<div class="portfolio-grid"><img src="Images/nails3.jpg" alt="Ніжний рожевий манікюр крупним планом" loading="lazy"><img src="Images/nails1.jpg" alt="Довгі нігті нюдового кольору" loading="lazy"><img src="Images/nails2.jpg" alt="Рожевий френч" loading="lazy"><img src="Images/nails4.jpg" alt="Манікюр насиченого винного відтінку" loading="lazy"></div>
+			<div class="portfolio-copy" data-aos="fade-right"><h2>Портфоліо та естетика</h2><p>Ми віримо, що ідеальний манікюр — це не просто колір, а відчуття доглянутості та впевненості до кінчиків пальців. Тут зібрані наші улюблені роботи: від чистого нюду та витонченої класики до моделювання складних форм.</p><p>Обирайте дизайн, який відгукується саме Вам.</p><a class="pill-link" href="#visit">Записатися <span class="lottie-icon" aria-hidden="true"><span class="lottie-fallback">⌄</span></span></a></div>
+			<div class="portfolio-grid" data-aos="fade-left"><img src="Images/nails3.jpg" alt="Ніжний рожевий манікюр крупним планом" loading="lazy"><img src="Images/nails1.jpg" alt="Довгі нігті нюдового кольору" loading="lazy"><img src="Images/nails2.jpg" alt="Рожевий френч" loading="lazy"><img src="Images/nails4.jpg" alt="Манікюр насиченого винного відтінку" loading="lazy"></div>
 		</section>
 		<section class="mock-section contact" id="visit">
 			<div class="section-topbar wrap"><a class="brand" href="#home">Nails Studio</a><nav class="nav" aria-label="Навігація контактів"><a href="#about">Про нас</a><a href="#services">Послуги</a><a href="#gallery">Галерея</a><a href="#visit">Контакти</a><a class="search-link" href="#services" aria-label="Перейти до послуг"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></a></nav></div>
-			<div class="contact-copy"><h2>ТВОЄ МІСТО КРАСИ В ДНІПРІ</h2><p>Забронюйте зручний час або слідкуйте за нашими новими<br>роботами в соцмережах</p></div>
+			<div class="contact-copy" data-aos="fade-up"><h2>ТВОЄ МІСТО КРАСИ В ДНІПРІ</h2><p>Забронюйте зручний час або слідкуйте за нашими новими<br>роботами в соцмережах</p></div>
 			<div class="contact-info"><div><span>м. Дніпро, вул. Центральна, 15 (у дворі, 2 поверх)</span><span>Пн-Нд: 9:00 – 20:00</span></div><div class="contact-social"><span>Instagram / Telegram</span><a href="tel:+380671234567">+38 (067) 123 45 67</a></div></div>
 		</section>
 	</main>
 	<div class="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд фото" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Закрити перегляд">×</button><img src="" alt=""></div>
+	<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 	<script>
+		const themeToggle = document.querySelector('.theme-toggle');
+		const themeIcon = themeToggle.querySelector('.theme-icon');
+		const themeLabel = themeToggle.querySelector('.theme-label');
+		const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+		function setTheme(theme, save = true) {
+			const isDark = theme === 'dark';
+			document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+			themeToggle.setAttribute('aria-pressed', String(isDark));
+			themeToggle.setAttribute('aria-label', `Перемкнути на ${isDark ? 'світлу' : 'темну'} тему`);
+			themeIcon.textContent = isDark ? '☼' : '☾';
+			themeLabel.textContent = isDark ? 'Світла тема' : 'Темна тема';
+			themeColorMeta.content = isDark ? '#171615' : '#746961';
+			if (save) localStorage.setItem('nails-studio-theme', isDark ? 'dark' : 'light');
+		}
+
+		themeToggle.addEventListener('click', () => {
+			setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+		});
+		setTheme(localStorage.getItem('nails-studio-theme') === 'dark' ? 'dark' : 'light', false);
+
+		if (window.AOS) {
+			AOS.init({
+				duration: 700,
+				easing: 'ease-out-cubic',
+				offset: 80,
+				once: true,
+				disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			});
+			document.documentElement.classList.add('aos-ready');
+		}
+
+		function createChevronAnimation(color) {
+			const [red, green, blue] = color.match(/\d+/g).slice(0, 3).map((channel) => Number(channel) / 255);
+			const easing = { x: 0.333, y: 0 };
+			const easingEnd = { x: 0.667, y: 1 };
+			return {
+				v: '5.7.4', fr: 30, ip: 0, op: 30, w: 24, h: 24, nm: 'CTA chevron', ddd: 0, assets: [],
+				layers: [{
+					ddd: 0, ind: 1, ty: 4, nm: 'Bouncing chevron', sr: 1,
+					ks: {
+						o: { a: 0, k: 100 }, r: { a: 0, k: 0 },
+						p: { a: 1, k: [
+							{ t: 0, s: [12, 9, 0], e: [12, 13, 0], o: easing, i: easingEnd },
+							{ t: 15, s: [12, 13, 0], e: [12, 9, 0], o: easing, i: easingEnd },
+							{ t: 30, s: [12, 9, 0] }
+						] },
+						a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] }
+					},
+					ao: 0,
+					shapes: [{
+						ty: 'gr', it: [
+							{ ty: 'sh', ks: { a: 0, k: { i: [[0, 0], [0, 0], [0, 0]], o: [[0, 0], [0, 0], [0, 0]], v: [[-5, -2], [0, 3], [5, -2]], c: false } } },
+							{ ty: 'st', c: { a: 0, k: [red, green, blue, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 2.2 }, lc: 2, lj: 2, ml: 4, hd: false },
+							{ ty: 'tr', p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 }, sk: { a: 0, k: 0 }, sa: { a: 0, k: 0 } }
+						]
+					}],
+					ip: 0, op: 30, st: 0, bm: 0
+				}],
+				markers: []
+			};
+		}
+
+		if (window.lottie) {
+			document.querySelectorAll('.lottie-icon').forEach((icon) => {
+				const link = icon.closest('a');
+				const animation = lottie.loadAnimation({
+					container: icon,
+					renderer: 'svg',
+					loop: false,
+					autoplay: false,
+					animationData: createChevronAnimation(getComputedStyle(link).color)
+				});
+				animation.addEventListener('DOMLoaded', () => icon.classList.add('is-loaded'));
+				const play = () => animation.goToAndPlay(0, true);
+				link.addEventListener('mouseenter', play);
+				link.addEventListener('focus', play);
+			});
+		}
+
 		const menuButton = document.querySelector('.menu-toggle');
 		const navigation = document.querySelector('#main-nav');
 		const lightbox = document.querySelector('.lightbox');
